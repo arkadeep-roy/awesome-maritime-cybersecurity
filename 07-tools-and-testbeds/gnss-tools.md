@@ -75,6 +75,30 @@ Maritime use cases:
 - Dynamic receiver behavior testing.
 - Defensive validation for navigation resilience.
 
+## FarSec Hudhud Community
+
+Labels: `defensive`, `research`
+
+Open-source (MIT) offline analyzer that reads recorded u-blox `.ubx` receiver logs and drone flight logs, and reports signs of GNSS jamming and spoofing. It only reads files and never transmits.
+
+- [Repository](https://github.com/farsecpk/hudhud)
+- [Validation method and limits](https://github.com/farsecpk/hudhud/blob/main/VALIDATION.md)
+
+Install:
+
+```bash
+pip install farsec-hudhud
+hudhud analyze receiver.ubx --html report.html
+```
+
+Maritime use cases:
+
+- Review a recorded u-blox receiver log after a suspected interference event.
+- Compare receiver noise, gain, satellite signal strength, and fix loss on one timeline.
+- Teach what jamming looks like in receiver data.
+
+Limitations: maritime-relevant, not maritime-specific. It was tested on drone flights and on public Jammertest 2024 land recordings, not on a vessel. It analyzes logs after the event and does not replace onboard alarms.
+
 ## GPSJam
 
 Labels: `data`, `defensive`, `osint`
